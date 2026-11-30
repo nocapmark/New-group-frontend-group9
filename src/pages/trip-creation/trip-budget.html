@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trip Budget | TripBoard</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+
+    <main class="page-content">
+
+        <!-- PAGE HEADING -->
+        <section class="page-heading">
+            <h1>New trip</h1>
+            <p>Step 3 of 3</p>
+        </section>
+
+        <!-- PROGRESS INDICATOR -->
+        <section class="progress-section">
+
+            <div class="progress-item completed">
+                <div class="progress-line"></div>
+                <span>1. Basics</span>
+            </div>
+
+            <div class="progress-item completed">
+                <div class="progress-line"></div>
+                <span>2. Invite link</span>
+            </div>
+
+            <div class="progress-item active">
+                <div class="progress-line"></div>
+                <span>3. Budget and split</span>
+            </div>
+
+        </section>
+
+     <!-- CONTENT WILL GO HERE -->
+         <div class="budget-page-layout">
+
+    <!-- LEFT SIDE: BUDGET FORM -->
+    <section class="budget-content">
+
+        <form id="budgetForm">
+
+            <!-- TARGET BUDGET -->
+<div class="form-group">
+
+    <label for="tripBudget">
+        Target budget for the whole trip
+    </label>
+
+    <div class="budget-input">
+
+        <span class="currency-symbol">₦</span>
+
+        <input
+            type="number"
+            id="tripBudget"
+            placeholder="Enter your target budget"
+            min="1"
+            required
+        >
+
+    </div>
+
+</div>
+
+            <!-- SPLIT OPTIONS -->
+            <div class="form-group">
+                <label>Default way to split costs</label>
+
+                <div class="split-options">
+
+                    <label class="split-option active">
+                        <input type="radio" name="splitType" value="equal" checked>
+                        Equal
+                    </label>
+
+                    <label class="split-option">
+                        <input type="radio" name="splitType" value="custom">
+                        Custom
+                    </label>
+
+                    <label class="split-option">
+                        <input type="radio" name="splitType" value="percent">
+                        Percent
+                    </label>
+
+                </div>
+            </div>
+
+           <!-- TRAVELLERS -->
+          <div class="form-group">
+              <label for="travellers">
+                 Travellers
+              </label>
+
+              <div class="travellers-input">
+
+               <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                          fill="none" stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round"/>
+
+                     <circle cx="9" cy="7" r="4"
+                        fill="none" stroke="currentColor" stroke-width="1.7"/>
+
+                    <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                        fill="none" stroke="currentColor" stroke-width="1.7"
+                        stroke-linecap="round"/>
+               </svg>
+
+               <input
+                   type="number"
+                   id="travellers"
+                   value="5"
+                   min="1"
+                   required
+                >
+
+                <span>people</span>
+
+    </div>
+</div>
+ 
+
+            <!-- INFORMATION BOX -->
+            <div class="budget-info">
+                <strong>How money works:</strong>
+                TripBoard records costs and works out who owes whom.
+                Members pay each other directly, outside the app, then
+                mark it as settled. You can change the split on any
+                single expense.
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="form-buttons">
+
+                <button type="button" class="back-btn" id="budgetBackBtn">
+                    Back
+                </button>
+
+                <button type="submit" class="next-btn" id="createTripBtn">
+                    Create trip
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: TRIP PREVIEW -->
+    <section class="trip-preview-card">
+
+        <h3>PREVIEW</h3>
+
+        <div class="cover-preview" id="budgetCoverPreview">
+            <span>Cover photo</span>
+        </div>
+
+        <h2 id="budgetPreviewName">Your trip name</h2>
+
+        <p id="budgetPreviewDetails">
+            Your travel dates · Your destination
+        </p>
+
+        <div class="budget-summary">
+
+            <h4>BUDGET</h4>
+
+            <div class="budget-row">
+                <span>Target</span>
+                <strong id="previewTotalBudget">₦0</strong>
+            </div>
+
+            <div class="budget-row">
+                <span>Per person (equal)</span>
+                <strong id="previewPerPerson">₦0</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+    </main>
+
+    <script src="../../js/main.js"></script>
+
+</body>
+</html>
