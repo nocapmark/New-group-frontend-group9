@@ -1,0 +1,21 @@
+{
+  "name": "tripboard-frontend",
+  "version": "1.0.0",
+  "description": "Frontend development repository for the TripBoard collaborative group trip planner.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Group9-TripBoard/TripBoard-Frontend.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Group9-TripBoard/TripBoard-Frontend/issues"
+  },
+  "homepage": "https://github.com/Group9-TripBoard/TripBoard-Frontend#readme"
+}
