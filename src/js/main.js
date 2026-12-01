@@ -289,7 +289,7 @@ if (budgetForm) {
 
     const previewTotalBudget = document.getElementById("previewTotalBudget");
     const previewPerPerson = document.getElementById("previewPerPerson");
-
+    const splitPreviewLabel = document.getElementById("splitPreviewLabel");
     const budgetPreviewName = document.getElementById("budgetPreviewName");
     const budgetPreviewDetails = document.getElementById("budgetPreviewDetails");
 
@@ -318,7 +318,77 @@ if (budgetForm) {
 
         budgetPreviewDetails.textContent =
             `${startDate} – ${endDate} · ${savedTrip.destination}`;
+        
+        // Handle split option selection
+        const splitOptions = document.querySelectorAll(".split-option");
+        const splitRadios = document.querySelectorAll('input[name="splitType"]');
+
+        splitRadios.forEach(radio => {
+            radio.addEventListener("change", function () {
+                splitOptions.forEach(option => {
+                    option.classList.remove("active");
+                });
+
+                this.closest(".split-option").classList.add("active");
+
+                if (this.value === "equal") {
+                    splitPreviewLabel.textContent = "Per person (equal)";
+                } else if (this.value === "custom") {
+                    splitPreviewLabel.textContent = "Per person (custom)";
+                } else if (this.value === "percent") {
+                    splitPreviewLabel.textContent = "Per person (percent)";
+                }
+            });
+            updateBudgetPreview();
+    });
+
+       // CREATE TRIP
+    budgetForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!budgetForm.checkValidity()) {
+        budgetForm.reportValidity();
+        return;
     }
+
+    const selectedSplit = document.querySelector(
+        'input[name="splitType"]:checked'
+    ).value;
+
+    const budgetDetails = {
+        targetBudget: Number(tripBudgetInput.value),
+        travellers: Number(travellersInput.value),
+        splitType: selectedSplit
+    };
+
+    // Save the budget details
+    sessionStorage.setItem(
+        "budgetDetails",
+        JSON.stringify(budgetDetails)
+    );
+
+    // Retrieve details from the earlier steps
+    const savedTrip = JSON.parse(
+        sessionStorage.getItem("tripDetails")
+    );
+
+    const createdTrip = {
+        ...savedTrip,
+        ...budgetDetails,
+        coverPhoto: sessionStorage.getItem("tripCoverPhoto"),
+        approveMembers: sessionStorage.getItem("approveMembers"),
+        membersCanInvite: sessionStorage.getItem("membersCanInvite")
+    };
+
+    // Save the complete trip information
+    sessionStorage.setItem(
+        "createdTrip",
+        JSON.stringify(createdTrip)
+    );
+
+    alert("Your trip has been created successfully!");
+});
+}
 
     // LOAD SAVED COVER PHOTO
     const savedCoverPhoto = sessionStorage.getItem("tripCoverPhoto");
@@ -333,21 +403,28 @@ if (budgetForm) {
     }
 
     // FORMAT AND UPDATE BUDGET
-    function updateBudgetPreview() {
+   function updateBudgetPreview() {
+    const budget = Number(tripBudgetInput.value) || 0;
+    const travellers = Number(travellersInput.value) || 1;
 
-        const budget = Number(tripBudgetInput.value) || 0;
-        const travellers = Number(travellersInput.value) || 1;
+    const selectedSplit = document.querySelector(
+        'input[name="splitType"]:checked'
+    ).value;
 
+    previewTotalBudget.textContent =
+        "₦" + budget.toLocaleString("en-NG");
+
+    if (selectedSplit === "equal") {
         const perPerson = budget / travellers;
-
-        previewTotalBudget.textContent =
-            "₦" + budget.toLocaleString("en-NG");
 
         previewPerPerson.textContent =
             "₦" + perPerson.toLocaleString("en-NG", {
                 maximumFractionDigits: 2
             });
+    } else {
+        previewPerPerson.textContent = "—";
     }
+}
 
     tripBudgetInput.addEventListener("input", updateBudgetPreview);
     travellersInput.addEventListener("input", updateBudgetPreview);
