@@ -440,3 +440,136 @@ if (budgetBackBtn) {
         window.location.href = "invite-members.html";
     });
 }
+
+// JOIN A TRIP PAGE
+const joinTripName = document.getElementById("joinTripName");
+
+if (joinTripName) {
+    const joinTripDetails = document.getElementById("joinTripDetails");
+    const joinTripCover = document.getElementById("joinTripCover");
+
+    // Retrieve saved trip information
+    const savedTrip = JSON.parse(
+        sessionStorage.getItem("tripDetails")
+    );
+
+    if (savedTrip) {
+        joinTripName.textContent =
+            savedTrip.tripName || "Trip name";
+
+        const startDate = savedTrip.startDate
+            ? new Date(savedTrip.startDate).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            })
+            : "Start date";
+
+        const endDate = savedTrip.endDate
+            ? new Date(savedTrip.endDate).toLocaleDateString("en-GB", {
+                day: "numeric",
+                month: "short",
+                year: "numeric"
+            })
+            : "End date";
+
+        joinTripDetails.textContent =
+            `${startDate} – ${endDate} · ${savedTrip.destination || "Destination"}`;
+    }
+
+    // Retrieve saved cover photo
+    const savedCoverPhoto = sessionStorage.getItem("tripCoverPhoto");
+
+    if (savedCoverPhoto) {
+        joinTripCover.innerHTML = "";
+        joinTripCover.style.backgroundImage = `url("${savedCoverPhoto}")`;
+        joinTripCover.style.backgroundSize = "cover";
+        joinTripCover.style.backgroundPosition = "center";
+    }
+
+    // ORGANISER INFORMATION
+    const organiserAvatar = document.getElementById("organiserAvatar");
+    const organiserName = document.getElementById("organiserName");
+
+    // Temporary organiser data for testing
+    const organiser = {
+       name: "Organiser name",
+       avatar: ""
+    };
+
+    organiserName.textContent = organiser.name;
+
+    if (organiser.avatar) {
+        organiserAvatar.textContent = "";
+        organiserAvatar.style.backgroundImage = `url("${organiser.avatar}")`;
+        organiserAvatar.style.backgroundSize = "cover";
+        organiserAvatar.style.backgroundPosition = "center";
+    } else {
+        organiserAvatar.textContent = organiser.name.charAt(0).toUpperCase();
+    }
+
+    // TRIP MEMBERS
+    const memberCount = document.getElementById("memberCount");
+    const memberAvatars = document.getElementById("memberAvatars");
+
+    // Temporary member data for testing
+    const tripMembers = [];
+
+    memberCount.textContent = `${tripMembers.length} members so far`;
+
+    memberAvatars.innerHTML = "";
+
+    tripMembers.forEach(member => {
+        const avatar = document.createElement("span");
+
+        if (member.avatar) {
+            avatar.style.backgroundImage = `url("${member.avatar}")`;
+            avatar.style.backgroundSize = "cover";
+            avatar.style.backgroundPosition = "center";
+            avatar.textContent = "";
+        } else {
+            avatar.textContent = member.name.charAt(0).toUpperCase();
+        }
+
+        memberAvatars.appendChild(avatar);
+    });
+}
+
+// REQUEST TO JOIN A TRIP
+
+const joinTripForm = document.getElementById("joinTripForm");
+
+if (joinTripForm) {
+    const memberNameInput = document.getElementById("memberName");
+    const notNowBtn = document.querySelector(".not-now-btn");
+
+    joinTripForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const memberName = memberNameInput.value.trim();
+
+        if (!memberName) {
+            alert("Please enter your name before requesting to join.");
+            return;
+        }
+
+        const joinRequest = {
+            memberName: memberName,
+            tripName: document.getElementById("joinTripName").textContent,
+            status: "pending",
+            requestedAt: new Date().toISOString()
+        };
+
+        sessionStorage.setItem(
+            "joinRequest",
+            JSON.stringify(joinRequest)
+        );
+
+        alert("Your request to join this trip has been submitted!");
+        joinTripForm.reset();
+    });
+
+    notNowBtn.addEventListener("click", function () {
+        memberNameInput.value = "";
+    });
+}
