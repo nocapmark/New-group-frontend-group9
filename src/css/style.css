@@ -996,3 +996,54 @@ body {
     font-family: Plus Jakarta Sans;
     line-height: 18px;
 }
+
+/* JOIN A TRIP - MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .join-trip-page {
+        padding: 24px 16px;
+    }
+
+    .join-trip-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .join-trip-card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+
+    .join-trip-card h2 {
+        font-size: 21px;
+    }
+
+    .join-trip-cover {
+        height: 150px;
+    }
+
+    .trip-organiser {
+        flex-wrap: wrap;
+    }
+
+    .member-avatars {
+        margin-left: auto;
+    }
+
+        .trip-details {
+        font-size: 13px;
+    }
+
+    .request-card > p {
+        font-size: 14px;
+        line-height: 21px;
+    }
+
+    .request-card form label {
+        font-size: 13px;
+    }
+
+    .join-trip-note {
+        font-size: 13px;
+        line-height: 20px;
+    }
+}
