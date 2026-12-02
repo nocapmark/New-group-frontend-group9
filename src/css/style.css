@@ -1047,3 +1047,91 @@ body {
         line-height: 20px;
     }
 }
+
+/* TRIP BASICS - MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .page-content {
+        padding: 20px 16px;
+        width: 100%;
+        max-width: 100%;
+        margin: 0;
+    }
+
+    .trip-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        width: 100%;
+    }
+
+    .trip-form-card,
+    .trip-preview-card {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .date-group {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .form-buttons button {
+        width: 100%;
+    }
+
+    .cover-preview {
+        height: 150px;
+    }
+
+    .progress-section {
+    width: 100%;
+    gap: 8px;
+}
+
+.progress-item {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+}
+
+.progress-line {
+    width: 100%;
+}
+
+/* INVITE MEMBERS - MOBILE */
+
+.invite-page-layout {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 20px;
+}
+
+.invite-content,
+.invite-page-layout .trip-preview-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.invite-content {
+    padding: 16px;
+}
+
+.invite-link {
+    width: 100%;
+    min-width: 0;
+}
+
+.invite-link span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.invite-link button {
+    flex-shrink: 0;
+}
+}
