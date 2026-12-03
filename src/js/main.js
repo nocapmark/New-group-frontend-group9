@@ -573,3 +573,16 @@ if (joinTripForm) {
         memberNameInput.value = "";
     });
 }
+
+// BUDGET SPLIT OPTION SELECTION
+const splitOptions = document.querySelectorAll(".split-option");
+
+splitOptions.forEach(option => {
+    option.addEventListener("click", function () {
+        splitOptions.forEach(item => {
+            item.classList.remove("active");
+        });
+
+        this.classList.add("active");
+    });
+});

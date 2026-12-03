@@ -1134,4 +1134,17 @@ body {
 .invite-link button {
     flex-shrink: 0;
 }
+
+/* TRIP BUDGET MOBILE LAYOUT */
+.budget-page-layout {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    width: 100%;
+}
+
+.budget-content,
+.budget-page-layout .trip-preview-card {
+    width: 100%;
+    min-width: 0;
+}
 }
