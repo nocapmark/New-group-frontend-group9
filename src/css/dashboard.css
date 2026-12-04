@@ -10,18 +10,18 @@ body {
     color: #292929;
 }
 
-/* MAIN LAYOUT */
 .dashboard-layout {
     display: flex;
     min-height: 100vh;
 }
 
 /* SIDEBAR */
+
 .sidebar {
     width: 230px;
-    background: #FFFFFF;
+    background: white;
     padding: 30px 20px;
-    border-right: 1px solid #EEEEEE;
+    border-right: 1px solid #eee;
     flex-shrink: 0;
 }
 
@@ -34,17 +34,237 @@ body {
 .sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
 }
 
 .sidebar nav a {
     text-decoration: none;
-    color: #666666;
-    padding: 14px;
+    color: #666;
+    padding: 13px;
     border-radius: 8px;
     font-size: 15px;
 }
 
-.sidebar nav a:hover,
 .sidebar nav a.active {
-    background: #FFF0…
+    background: #FFF0E8;
+    color: #C2410C;
+    font-weight: bold;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+/* TOP NAVIGATION */
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 20px;
+}
+
+.search-bar {
+    width: 45%;
+    padding: 13px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.new-trip {
+    background: #C2410C;
+    color: white;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.notification {
+    background: white;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.avatar {
+    background: #E8D5C4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+}
+
+/* WELCOME */
+
+.welcome-section {
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p {
+    color: #777;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 22px;
+}
+
+/* FEATURED TRIP */
+
+.featured-trip {
+    background:#0F5257;
+    color: white;
+    padding: 28px;
+    border-radius: 15px;
+    min-height: 300px;
+}
+
+.trip-status {
+    background: #49617A;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.featured-trip h2 {
+    margin: 25px 0 12px;
+    font-size: 25px;
+}
+
+.featured-trip p {
+    margin-bottom: 8px;
+    color: #E0E7EF;
+}
+
+.countdown {
+    margin: 20px 0;
+}
+
+.countdown h1 {
+    font-size: 38px;
+}
+
+.progress-bar {
+    background: #53677D;
+    height: 8px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.progress {
+    background: #F4A261;
+    height: 8px;
+    width: 64%;
+    border-radius: 10px;
+}
+
+/* GENERAL CARDS */
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid #eee;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-bottom: 22px;
+}
+
+/* ATTENTION */
+
+.attention-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+/* TRIPS */
+
+.trip-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.trip-item h3 {
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.trip-item p {
+    color: #777;
+    font-size: 13px;
+}
+
+/* RECENT ACTIVITY */
+
+.activity-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+.activity-item small {
+    display: block;
+    color: #888;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 150px;
+        padding: 20px 10px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .top-nav {
+        flex-wrap: wrap;
+    }
+
+    .search-bar {
+        width: 100%;
+    }
+
+    .welcome-section h1 {
+        font-size: 23px;
+    }
+}
