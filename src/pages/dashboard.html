@@ -11,24 +11,149 @@
 
 <body>
 
-    <div class="dashboard-layout">
+<div class="dashboard-layout">
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
 
-            <h2 class="logo">Tripboard</h2>
+        <h2 class="logo">TripBoard</h2>
 
-            <nav>
-                <a href="#" class="active">⌂ Home</a>
-                <a href="#">✈️ Trips</a>
-                <a href="#">♧ Alerts</a>
-                <a href="#">♙ Profile</a>
-            </nav>
+        <nav>
+            <a href="#" class="active">⌂ Home</a>
+            <a href="#">✈️ Trips</a>
+            <a href="#">♧ Alerts</a>
+            <a href="#">◎ Profile</a>
+        </nav>
 
-        </aside>
+    </aside>
 
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
 
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
+        <!-- TOP NAVIGATION -->
+        <header class="top-nav">
 
-            <!-…
+            <input
+                type="text"
+                class="search-bar"
+                placeholder="Search trips..."
+            >
+
+            <div class="top-actions">
+                <button class="new-trip">+ New Trip</button>
+                <button class="notification">♧</button>
+                <div class="avatar">A</div>
+            </div>
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+            <h1>Hi, Amaka 👋</h1>
+            <p>Ready for your next adventure?</p>
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+            <!-- FEATURED TRIP -->
+            <div class="featured-trip">
+
+                <span class="trip-status">PLANNING</span>
+
+                <h2>Cape Town Escape</h2>
+
+                <p>12 – 17 March 2027</p>
+                <p>5 Travellers</p>
+
+                <div class="countdown" data-trip-date="2027-03-12">
+                    <h1 id="days-left">--</h1>
+                    <p>Days to go</p>
+                </div>
+
+                <div class="packing">
+                    <p>Packing progress: 7 of 11 done</p>
+
+                    <div class="progress-bar">
+                        <div class="progress"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NEEDS YOUR ATTENTION -->
+            <div class="card attention-section">
+
+                <h2>Needs Your Attention</h2>
+
+                <div class="attention-item">
+                    <span>Vote on 2 new ideas</span>
+                    <span>→</span>
+                </div>
+
+                <div class="attention-item">
+                    <span>You owe Tunde ₦254,000</span>
+                    <span>→</span>
+                </div>
+
+                <div class="attention-item">
+                    <span>Finish packing</span>
+                    <span>→</span>
+                </div>
+
+                <div class="attention-item">
+                    <span>1 request to join</span>
+                    <span>→</span>
+                </div>
+
+            </div>
+
+            <!-- YOUR TRIPS -->
+            <div class="card your-trips">
+
+                <h2>Your Trips</h2>
+
+                <div class="trip-item">
+                    <h3>Detty December</h3>
+                    <p>Lagos · Upcoming trip</p>
+                </div>
+
+                <div class="trip-item">
+                    <h3>Jos Hike Weekend</h3>
+                    <p>Jos · Upcoming trip</p>
+                </div>
+
+            </div>
+
+            <!-- RECENT ACTIVITY -->
+            <div class="card recent-activity">
+
+                <h2>Recent Activity</h2>
+
+                <div class="activity-item">
+                    <p><strong>Tunde</strong> added a new trip idea.</p>
+                    <small>2 hours ago</small>
+                </div>
+
+                <div class="activity-item">
+                    <p><strong>Amaka</strong> updated the packing list.</p>
+                    <small>Yesterday</small>
+                </div>
+
+                <div class="activity-item">
+                    <p><strong>David</strong> joined Cape Town Escape.</p>
+                    <small>Yesterday</small>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../js/dashboard.js"></script>
+
+</body>
+</html>
