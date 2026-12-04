@@ -1,5 +1,3 @@
-// TRIPBOARD FUNCTIONALITY DASHBOARD
-
 document.addEventListener("DOMContentLoaded", function () {
 
     // New Trip button
@@ -11,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Search functionality
+    // Dashboard search
     const searchInput = document.querySelector(".search-bar");
 
     if (searchInput) {
@@ -23,4 +21,44 @@ document.addEventListener("DOMContentLoaded", function () {
                 ".trip-item, .attention-item, .activity-item"
             );
 
-            dashboardItems.forEach(function (item) {…
+            dashboardItems.forEach(function (item) {
+                const itemText = item.textContent.toLowerCase();
+
+                item.style.display = itemText.includes(searchValue)
+                    ? ""
+                    : "none";
+            });
+        });
+    }
+
+});
+   // AUTOMATIC TRIP COUNTDOWN
+    const countdown = document.querySelector(".countdown");
+
+    if (countdown) {
+
+        const tripDate = countdown.dataset.tripDate;
+        const dateParts = tripDate.split("-");
+
+        const departureDate = new Date(
+            dateParts[0],
+            dateParts[1] - 1,
+            dateParts[2]
+        );
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+
+        const difference = departureDate - today;
+        const daysLeft = Math.ceil(
+            difference / (1000 * 60 * 60 * 24)
+        );
+
+        const countdownNumber = document.querySelector("#days-left");
+
+        if (countdownNumber) {
+            countdownNumber.textContent = Math.max(0, daysLeft);
+        }
+    
+
+};
