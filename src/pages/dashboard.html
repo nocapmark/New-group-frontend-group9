@@ -21,7 +21,12 @@
         <nav>
             <a href="#" class="active">⌂ Home</a>
             <a href="#">✈️ Trips</a>
-            <a href="#">♧ Alerts</a>
+           <a href="#">
+    <svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+    </svg>
+            Alerts
+        </a>
             <a href="#">◎ Profile</a>
         </nav>
 
@@ -30,100 +35,207 @@
     <!-- MAIN CONTENT -->
     <main class="main-content">
 
+
         <!-- TOP NAVIGATION -->
-        <header class="top-nav">
+<header class="top-nav">
 
-            <input
-                type="text"
-                class="search-bar"
-                placeholder="Search trips..."
-            >
+    <input
+        type="text"
+        class="search-bar"
+        placeholder="🔍 Search trips, ideas, people"
+    >
 
-            <div class="top-actions">
-                <button class="new-trip">+ New Trip</button>
-                <button class="notification">♧</button>
-                <div class="avatar">A</div>
-            </div>
+    <div class="top-actions">
 
-        </header>
+        <button class="new-trip" type="button">
+            + New trip
+        </button>
+
+        <button class="notification" type="button">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>
+    </svg>
+</button>
+
+        <div class="avatar">
+            AM
+        </div>
+        
+
+
+    </div>
+
+</header>
 
         <!-- WELCOME SECTION -->
         <section class="welcome-section">
             <h1>Hi, Amaka 👋</h1>
-            <p>Ready for your next adventure?</p>
+            <p id="greeting-message">Good day! what can we do for you?</p>
         </section>
 
         <!-- DASHBOARD GRID -->
         <section class="dashboard-grid">
 
-            <!-- FEATURED TRIP -->
-            <div class="featured-trip">
-
-                <span class="trip-status">PLANNING</span>
-
-                <h2>Cape Town Escape</h2>
-
-                <p>12 – 17 March 2027</p>
-                <p>5 Travellers</p>
-
-                <div class="countdown" data-trip-date="2027-03-12">
-                    <h1 id="days-left">--</h1>
-                    <p>Days to go</p>
+           <!-- FEATURED TRIP -->
+            <div class="left-column">
                 </div>
+                <div class="featured-trip">
 
-                <div class="packing">
-                    <p>Packing progress: 7 of 11 done</p>
+    <div class="trip-top">
+        <span class="trip-status">PLANNING</span>
 
-                    <div class="progress-bar">
-                        <div class="progress"></div>
-                    </div>
-                </div>
+        <div class="traveller-avatars">
+            <span class="traveller-avatar avatar-am">AM</span>
+            <span class="traveller-avatar avatar-tu">TU</span>
+            <span class="traveller-avatar avatar-ke">KE</span>
+            <span class="traveller-avatar avatar-da">DA</span>
+        </div>
+    </div>
 
+    <div class="trip-information">
+        <h2>Cape Town Escape</h2>
+
+        <p class="trip-details">
+            12–17 Mar 2027 · 5 travellers
+        </p>
+    </div>
+
+    <div class="trip-bottom">
+
+        <div class="countdown" data-trip-date="2027-03-12">
+            <h1 id="days-left">---</h1>
+            <p>days to go</p>
+        </div>
+
+        <div class="packing">
+            <p>Packing 7 of 11 done</p>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
             </div>
+        </div>
 
+    </div>
+
+</div>
             <!-- NEEDS YOUR ATTENTION -->
-            <div class="card attention-section">
+<div class="card attention-section">
+    <h2>Needs Your Attention</h2>
 
-                <h2>Needs Your Attention</h2>
+    <div class="attention-item">
+        <div class="attention-icon ideas-icon">👍</div>
+        <div class="attention-text">
+            <strong>Vote on 2 new ideas</strong>
+            <span>Table Mountain, Stellenbosch wine tasting</span>
+        </div>
+        <span class="attention-arrow">›</span>
+    </div>
 
-                <div class="attention-item">
-                    <span>Vote on 2 new ideas</span>
-                    <span>→</span>
-                </div>
+    <div class="attention-item">
+        <div class="attention-icon payment-icon">▤</div>
+        <div class="attention-text">
+            <strong>You owe Tunde ₦254,000</strong>
+            <span>Mark as settled once you have paid him</span>
+        </div>
+        <span class="attention-arrow">›</span>
+    </div>
 
-                <div class="attention-item">
-                    <span>You owe Tunde ₦254,000</span>
-                    <span>→</span>
-                </div>
+    <div class="attention-item">
+        <div class="attention-icon packing-icon">✓</div>
+        <div class="attention-text">
+            <strong>Finish packing</strong>
+            <span>7 of 11 items packed</span>
+        </div>
+        <span class="attention-arrow">›</span>
+    </div>
 
-                <div class="attention-item">
-                    <span>Finish packing</span>
-                    <span>→</span>
-                </div>
+    <div class="attention-item">
+        <div class="attention-icon request-icon">♧</div>
+        <div class="attention-text">
+            <strong>1 request to join</strong>
+            <span>Faith A. wants to join Cape Town Escape</span>
+        </div>
+        <span class="attention-arrow">›</span>
+    </div>
 
-                <div class="attention-item">
-                    <span>1 request to join</span>
-                    <span>→</span>
-                </div>
-
-            </div>
-
+</div>
             <!-- YOUR TRIPS -->
-            <div class="card your-trips">
+<div class="card your-trips">
 
-                <h2>Your Trips</h2>
+    <div class="trips-heading">
+        <h2>Your Trips</h2>
+        <a href="#" class="see-all">See all</a>
+    </div>
 
-                <div class="trip-item">
-                    <h3>Detty December</h3>
-                    <p>Lagos · Upcoming trip</p>
-                </div>
+    <!-- FIRST TRIP -->
+    <div class="trip-item">
 
-                <div class="trip-item">
-                    <h3>Jos Hike Weekend</h3>
-                    <p>Jos · Upcoming trip</p>
-                </div>
+        <div class="trip-top">
+            <span class="trip-label">Final week</span>
 
+            <div class="trip-members">
+                <span>AM</span>
+                <span>ZA</span>
+                <span>DA</span>
             </div>
+        </div>
+
+        <h3>Detty December, Lagos</h3>
+        <p>22–30 Dec 2026 · 3 members</p>
+
+    </div>
+
+    <!-- SECOND TRIP -->
+    <div class="trip-item jos-trip">
+
+        <div class="trip-top">
+            <span class="trip-label invited">Invited</span>
+
+            <div class="trip-members">
+                <span>KE</span>
+                <span>DA</span>
+                <span>ZA</span>
+            </div>
+        </div>
+
+        <h3>Jos Hike Weekend</h3>
+        <p>9–11 Apr 2027 · 4 members</p>
+
+    </div>
+
+</div>
+
+            <!-- BUDGET TRACKER -->
+<div class="card budget-tracker">
+
+    <h2>Trip Budget</h2>
+
+    <div class="budget-summary">
+        <p>Total Budget</p>
+        <h3 id="total-budget">₦1,500,000</h3>
+    </div>
+
+    <div class="budget-details">
+
+        <div>
+            <p>Amount Spent</p>
+            <h3 id="amount-spent">₦650,000</h3>
+        </div>
+
+        <div>
+            <p>Remaining</p>
+            <h3 id="remaining-budget">₦850,000</h3>
+        </div>
+
+    </div>
+
+    <div class="budget-progress">
+        <div class="budget-progress-fill" id="budget-progress-fill"></div>
+    </div>
+
+    <small id="budget-percentage">43% of budget spent</small>
+
+   </div>
 
             <!-- RECENT ACTIVITY -->
             <div class="card recent-activity">
@@ -131,19 +243,28 @@
                 <h2>Recent Activity</h2>
 
                 <div class="activity-item">
-                    <p><strong>Tunde</strong> added a new trip idea.</p>
-                    <small>2 hours ago</small>
+                    <div class="activity-avatar">TU</div>
+                    <div class="activity-details">
+                       <p><strong>Tunde</strong> added a new trip idea.</p>
+                    <small>2 hours ago</small> 
+                    </div>
+    
                 </div>
 
                 <div class="activity-item">
-                    <p><strong>Amaka</strong> updated the packing list.</p>
-                    <small>Yesterday</small>
+                    <div class="activity-avatar kemi ">KE</div>
+                    <div class="activity-details">
+                       <p><strong>Kemi</strong> voted for table Mountain.</p>
+                    <small>5h ago</small> 
+                    </div>
                 </div>
 
                 <div class="activity-item">
-                    <p><strong>David</strong> joined Cape Town Escape.</p>
-                    <small>Yesterday</small>
-                </div>
+                    <div class="activity-avatar dayo">DA</div>
+                    <div class="activity-details">
+                       <p><strong>Dayo</strong> packed adapters.</p>
+                    <small>Yesterday</small> 
+                    </div>
 
             </div>
 

@@ -61,4 +61,29 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     
 
+// BUDGET TRACKER
+
+const totalBudget = 1500000;
+const amountSpent = 650000;
+
+const remainingBudget = totalBudget - amountSpent;
+
+const spendingPercentage = (amountSpent / totalBudget) * 100;
+
+document.querySelector("#total-budget").textContent =
+    "₦" + totalBudget.toLocaleString("en-NG");
+
+document.querySelector("#amount-spent").textContent =
+    "₦" + amountSpent.toLocaleString("en-NG");
+
+document.querySelector("#remaining-budget").textContent =
+    "₦" + remainingBudget.toLocaleString("en-NG");
+
+document.querySelector("#budget-progress-fill").style.width =
+    spendingPercentage + "%";
+
+document.querySelector("#budget-percentage").textContent =
+    Math.round(spendingPercentage) + "% of budget spent";
+    
+
 };
