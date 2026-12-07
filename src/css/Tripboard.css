@@ -1,0 +1,125 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+  font-family: "Plus Jakarta Sans", sans-serif;
+
+}
+.layout{
+    display:flex;
+    height:100vh;
+    
+}
+.sidenav{
+    width:282px;
+    background-color:white;
+    padding:20px 16px;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    flex-shrink:0;
+    border:1px solid #E6DFD0;
+    
+}
+.sidenav>.head{
+    text-align:center;
+    
+}
+ol{
+    display:flex;
+    flex-direction:column;
+    list-style-type:none;
+    gap:10px;
+}
+
+ol li a{
+color:#4A5A5C;
+text-decoration:none;
+font-size:15px;
+font-weight:400;
+padding:14px 14px;
+display:flex;
+gap:15px;
+}
+li.active{
+    background-color:#E4EFEE;
+    border-radius:12px;
+    padding:4px px;
+}
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column; 
+    
+}
+.top-nav{
+   border:1px solid #E6DFD0;
+    display:flex;
+    justify-content:space-between;
+    padding:32px;
+    align-items:center;
+    height:72px;
+}
+.search-container{
+    width:375px;
+}
+#search{
+    width:100%;
+    border-radius: 12px;
+    border:none;
+    outline:none;
+    padding:10px 15px;
+     border:1px solid #E6DFD0;
+}
+#search:focus{
+    
+    border:1px solid #4A5A5C;
+}
+#search::placeholder{
+    font-weight:400;
+    font-size:15px;
+}
+.inner-section{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+.new-trip{
+    background-color:#C2410C;
+    color:white;
+    border:none;
+    padding:15px 20px;
+    border-radius:14px;
+    cursor: pointer;
+     font-size: 15px;
+     font-weight:700;
+}
+.button2{
+    padding:13px 20px;
+   font-size: 20px;
+   border:none;
+   border:1px solid #E6DFD0;
+   border-radius: 13px;
+   background-color: white;
+    cursor: pointer;
+}
+.button3{
+    background-color:#0F5257;
+    color:white;
+    border:none;
+    padding:10px;
+    border-radius:50%;
+     cursor: pointer;
+}   
+.content{
+    display:flex;
+    flex:1;
+    padding:20px;
+    background: #f8fafc;
+}
+.content>h1{
+    color:#14282B;
+    font-weight:800;
+}
