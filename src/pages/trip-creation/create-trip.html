@@ -6,158 +6,234 @@
     <title>Create a Trip | TripBoard</title>
 
     <link rel="stylesheet" href="../../css/style.css">
+    <script src="https://kit.fontawesome.com/17a419ca6f.js" crossorigin="anonymous"></script>
 </head>
+
 <body>
 
-    <main class="page-content">
+    <div class="layout">
 
-        <!-- PAGE HEADING -->
-        <section class="page-heading">
-            <h1>New trip</h1>
-            <p>Step 1 of 3</p>
-        </section>
+        <!-- SIDEBAR -->
+        <aside class="sidenav">
 
-        <!-- PROGRESS INDICATOR -->
-        <section class="progress-section">
-
-            <div class="progress-item active">
-                <div class="progress-line"></div>
-                <span>1. Basics</span>
+            <div class="head">
+                <h2>Tripboard</h2>
             </div>
 
-            <div class="progress-item">
-                <div class="progress-line"></div>
-                <span>2. Invite link</span>
-            </div>
+            <ol>
+                <li>
+                    <a href="../dashboard.html">
+                        <i class="fa-solid fa-house"></i>
+                        Home
+                    </a>
+                </li>
 
-            <div class="progress-item">
-                <div class="progress-line"></div>
-                <span>3. Budget and split</span>
-            </div>
+                <li class="active">
+                    <a href="create-trip.html">
+                        <i class="fa-solid fa-plane"></i>
+                        Trips
+                    </a>
+                </li>
 
-        </section>
+                <li>
+                    <a href="../Alert.html">
+                        <i class="fa-regular fa-bell"></i>
+                        Alert
+                    </a>
+                </li>
 
-        <!-- FORM AND PREVIEW -->
-        <div class="trip-content">
+                <li>
+                    <a href="../Profile.html">
+                        <i class="fa-regular fa-user"></i>
+                        Profile
+                    </a>
+                </li>
+            </ol>
 
-            <!-- TRIP DETAILS FORM -->
-            <section class="trip-form-card">
+        </aside>
 
-                <form id="tripForm">
+        <!-- MAIN AREA -->
+        <div class="main">
 
-                    <!-- TRIP NAME -->
-                    <div class="form-group">
-                        <label for="tripName">Trip name</label>
-                        <input
-                            type="text"
-                            id="tripName"
-                            name="tripName"
-                            placeholder="e.g. Cape Town Escape"
-                            required
-                        >
-                    </div>
+            <!-- TOPBAR -->
+            <header class="top-nav">
 
-                    <!-- DESTINATION -->
-                    <div class="form-group">
-                        <label for="destination">Destination</label>
-                        <input
-                            type="text"
-                            id="destination"
-                            name="destination"
-                            placeholder="Where are you going?"
-                            required
-                        >
-                    </div>
-
-                    <!-- TRAVEL DATES -->
-                    <div class="date-group">
-
-                        <div class="form-group">
-                            <label for="startDate">Start date</label>
-                            <input
-                                type="date"
-                                id="startDate"
-                                name="startDate"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="endDate">End date</label>
-                            <input
-                                type="date"
-                                id="endDate"
-                                name="endDate"
-                                required
-                            >
-                        </div>
-
-                    </div>
-
-                    <!-- TRIP NOTES -->
-                    <div class="form-group">
-                        <label for="tripNotes">Notes (optional)</label>
-                        <textarea
-                            id="tripNotes"
-                            name="tripNotes"
-                            placeholder="Tell us more about your trip..."
-                        ></textarea>
-                    </div>
-
-                    <!-- COVER PHOTO -->
-                    <div class="form-group">
-                        <label>Cover photo</label>
-
-                        <label for="coverPhoto" class="cover-upload">
-                            Upload or choose a cover
-                        </label>
-
-                        <input
-                            type="file"
-                            id="coverPhoto"
-                            name="coverPhoto"
-                            accept="image/*"
-                            hidden
-                        >
+                <div class="search-container">
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Search..."
+                    >
                 </div>
 
-                    <!-- FORM BUTTONS -->
-                    <div class="form-buttons">
+                <div class="inner-section">
 
-                        <button type="button" class="back-btn">
-                            Back
-                        </button>
+                    <button type="button" class="button2">
+                        <i class="fa-regular fa-bell"></i>
+                    </button>
 
-                        <button type="submit" class="next-btn">
-                            Next: invite link
-                        </button>
+                    <button type="button" class="button3">
+                        AM
+                    </button>
 
-                    </div>
-
-                </form>
-
-            </section>
-
-            <!-- TRIP PREVIEW -->
-            <section class="trip-preview-card">
-
-                 <h3>PREVIEW</h3>
-
-                <div class="cover-preview" id="coverPreview">
-                     <span>Cover photo</span>
                 </div>
 
-                <h2 id="previewTripName">Your trip name</h2>
+            </header>
 
-                <p id="previewTripDetails">
-                    Your travel dates · Your destination
-                </p>
+            <!-- PAGE CONTENT -->
+            <main class="page-content">
 
-            </section>
+                <!-- PAGE HEADING -->
+                <section class="page-heading">
+                    <h1>New trip</h1>
+                    <p>Step 1 of 3</p>
+                </section>
+
+                <!-- PROGRESS INDICATOR -->
+                <section class="progress-section">
+
+                    <div class="progress-item active">
+                        <div class="progress-line"></div>
+                        <span>1. Basics</span>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-line"></div>
+                        <span>2. Invite link</span>
+                    </div>
+
+                    <div class="progress-item">
+                        <div class="progress-line"></div>
+                        <span>3. Budget and split</span>
+                    </div>
+
+                </section>
+
+                <!-- FORM AND PREVIEW -->
+                <div class="trip-content">
+
+                    <!-- TRIP DETAILS FORM -->
+                    <section class="trip-form-card">
+
+                        <form id="tripForm">
+
+                            <!-- TRIP NAME -->
+                            <div class="form-group">
+                                <label for="tripName">Trip name</label>
+                                <input
+                                    type="text"
+                                    id="tripName"
+                                    name="tripName"
+                                    placeholder="e.g. Cape Town Escape"
+                                    required
+                                >
+                            </div>
+
+                            <!-- DESTINATION -->
+                            <div class="form-group">
+                                <label for="destination">Destination</label>
+                                <input
+                                    type="text"
+                                    id="destination"
+                                    name="destination"
+                                    placeholder="Where are you going?"
+                                    required
+                                >
+                            </div>
+
+                            <!-- TRAVEL DATES -->
+                            <div class="date-group">
+
+                                <div class="form-group">
+                                    <label for="startDate">Start date</label>
+                                    <input
+                                        type="date"
+                                        id="startDate"
+                                        name="startDate"
+                                        required
+                                    >
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="endDate">End date</label>
+                                    <input
+                                        type="date"
+                                        id="endDate"
+                                        name="endDate"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+                            <!-- TRIP NOTES -->
+                            <div class="form-group">
+                                <label for="tripNotes">Notes (optional)</label>
+                                <textarea
+                                    id="tripNotes"
+                                    name="tripNotes"
+                                    placeholder="Tell us more about your trip..."
+                                ></textarea>
+                            </div>
+
+                            <!-- COVER PHOTO -->
+                            <div class="form-group">
+                                <label>Cover photo</label>
+
+                                <label for="coverPhoto" class="cover-upload">
+                                    Upload or choose a cover
+                                </label>
+
+                                <input
+                                    type="file"
+                                    id="coverPhoto"
+                                    name="coverPhoto"
+                                    accept="image/*"
+                                    hidden
+                                >
+                            </div>
+
+                            <!-- FORM BUTTONS -->
+                            <div class="form-buttons">
+
+                                <button type="button" class="back-btn">
+                                    Back
+                                </button>
+
+                                <button type="submit" class="next-btn">
+                                    Next: invite link
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                    <!-- TRIP PREVIEW -->
+                    <section class="trip-preview-card">
+
+                        <h3>PREVIEW</h3>
+
+                        <div class="cover-preview" id="coverPreview">
+                            <span>Cover photo</span>
+                        </div>
+
+                        <h2 id="previewTripName">Your trip name</h2>
+
+                        <p id="previewTripDetails">
+                            Your travel dates · Your destination
+                        </p>
+
+                    </section>
+
+                </div>
+
+            </main>
 
         </div>
 
-    </main>
+    </div>
 
     <script src="../../js/main.js"></script>
 
