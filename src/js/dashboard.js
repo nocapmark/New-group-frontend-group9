@@ -1,89 +1,62 @@
-document.addEventListener("DOMContentLoaded", function () {
+const API = "https://tripboard-backend.onrender.com/api";
+const token = localStorage.getItem("tripboard_token");
 
-    // New Trip button
-    const newTripButton = document.querySelector(".new-trip");
+if (!token) {
+  window.location.href = "signup.html";
+}
 
-    if (newTripButton) {
-        newTripButton.addEventListener("click", function () {
-            alert("Welcome! Let's create a new trip.");
-        });
+const avatarBtn = document.getElementById("userAvatar");
+
+function getInitials(fullName) {
+  if (!fullName) return "AM";
+  const parts = fullName.trim().split(" ").filter(Boolean);
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return parts[0].charAt(0).toUpperCase() + parts[parts.length - 1].charAt(0).toUpperCase();
+}
+
+function setAvatar(name) {
+  if (!avatarBtn) return;
+  if (name) {
+    avatarBtn.textContent = getInitials(name);
+  } else {
+    const saved = localStorage.getItem("tripboard_initials");
+    if (saved) avatarBtn.textContent = saved;
+  }
+}
+
+async function loadUser() {
+  const savedName = localStorage.getItem("tripboard_name");
+  if (savedName) {
+    setAvatar(savedName);
+    return;
+  }
+
+  try {
+    const res = await fetch(API + "/users/me", {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json();
+    const name = data.data?.name || data.name || "";
+    if (name) {
+      localStorage.setItem("tripboard_name", name);
+      localStorage.setItem("tripboard_initials", getInitials(name));
+      setAvatar(name);
     }
+  } catch (err) {
+    console.log(err);
+  }
+}
 
-    // Dashboard search
-    const searchInput = document.querySelector(".search-bar");
-
-    if (searchInput) {
-        searchInput.addEventListener("input", function () {
-
-            const searchValue = searchInput.value.toLowerCase();
-
-            const dashboardItems = document.querySelectorAll(
-                ".trip-item, .attention-item, .activity-item"
-            );
-
-            dashboardItems.forEach(function (item) {
-                const itemText = item.textContent.toLowerCase();
-
-                item.style.display = itemText.includes(searchValue)
-                    ? ""
-                    : "none";
-            });
-        });
-    }
-
+avatarBtn.addEventListener("click", function () {
+  window.location.href = "Profile.html";
 });
-   // AUTOMATIC TRIP COUNTDOWN
-    const countdown = document.querySelector(".countdown");
 
-    if (countdown) {
+document.getElementById("notifBtn").addEventListener("click", function () {
+  window.location.href = "Alert.html";
+});
 
-        const tripDate = countdown.dataset.tripDate;
-        const dateParts = tripDate.split("-");
+document.getElementById("newTripBtn").addEventListener("click", function () {
+  window.location.href = "Create-trips.html";
+});
 
-        const departureDate = new Date(
-            dateParts[0],
-            dateParts[1] - 1,
-            dateParts[2]
-        );
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-
-        const difference = departureDate - today;
-        const daysLeft = Math.ceil(
-            difference / (1000 * 60 * 60 * 24)
-        );
-
-        const countdownNumber = document.querySelector("#days-left");
-
-        if (countdownNumber) {
-            countdownNumber.textContent = Math.max(0, daysLeft);
-        }
-    
-
-// BUDGET TRACKER
-
-const totalBudget = 1500000;
-const amountSpent = 650000;
-
-const remainingBudget = totalBudget - amountSpent;
-
-const spendingPercentage = (amountSpent / totalBudget) * 100;
-
-document.querySelector("#total-budget").textContent =
-    "₦" + totalBudget.toLocaleString("en-NG");
-
-document.querySelector("#amount-spent").textContent =
-    "₦" + amountSpent.toLocaleString("en-NG");
-
-document.querySelector("#remaining-budget").textContent =
-    "₦" + remainingBudget.toLocaleString("en-NG");
-
-document.querySelector("#budget-progress-fill").style.width =
-    spendingPercentage + "%";
-
-document.querySelector("#budget-percentage").textContent =
-    Math.round(spendingPercentage) + "% of budget spent";
-    
-
-};
+loadUser();
