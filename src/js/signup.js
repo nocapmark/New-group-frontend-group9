@@ -1,5 +1,8 @@
 const API = "https://tripboard-backend.onrender.com/api";
-const token = localStorage.getItem("tripboard_token");
+
+function getToken() {
+  return localStorage.getItem("tripboard_token");
+}
 
 function getUserId() {
   try {
@@ -44,21 +47,27 @@ function fmtFull(v) {
 }
 
 async function apiFetch(path, options = {}) {
+  const token = getToken();
   const res = await fetch(API + path, {
     ...options,
     headers: {
-      "Content-Type": "application/json",
+      ...(options.body ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {})
     }
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401) {
+    localStorage.removeItem("tripboard_token");
+    window.location.href = "signup.html";
+    throw new Error("Session expired");
+  }
   if (!res.ok) throw new Error(data.message || "Something went wrong");
   return data;
 }
 
-const isAuthPage = window.location.href.includes("signup.html") || window.location.href.includes("login.html") || window.location.href.includes("join.html") || window.location.href.includes("Alert.html");
-if (!token && !isAuthPage) {
+const isAuthPage = window.location.href.includes("signup.html") || window.location.href.includes("login.html") || window.location.href.includes("join.html");
+if (!getToken() && !isAuthPage) {
   window.location.href = "signup.html";
 }
 
@@ -75,8 +84,8 @@ function setAvatar() {
 }
 setAvatar();
 
-if (!localStorage.getItem("tripboard_name") && token) {
-  fetch(API + "/users/me", { headers: { Authorization: `Bearer ${token}` } })
+if (!localStorage.getItem("tripboard_name") && getToken()) {
+  fetch(API + "/users/me", { headers: { Authorization: `Bearer ${getToken()}` } })
     .then(r => r.json())
     .then(d => {
       const name = d.data?.name || d.name || "";
@@ -243,16 +252,6 @@ if (authForm) {
     } catch (err) {
       if (err.name === "AbortError") {
         showError("It's taking a while. Try again.");
-      } else if (!isLogin) {
-        localStorage.setItem("tripboard_token", "demo-" + Date.now());
-        localStorage.setItem("tripboard_name", nameInput);
-        localStorage.setItem("tripboard_initials", getInitials(nameInput));
-        localStorage.setItem("tripboard_user", JSON.stringify({ name: nameInput, email: email }));
-        localStorage.removeItem("tripboard_trips");
-        localStorage.removeItem("tripboard_alerts");
-        localStorage.removeItem("tripboard_activity");
-        window.location.href = "dashboard.html";
-        return;
       } else {
         showError("No connection. Check your internet and try again.");
       }
@@ -274,7 +273,7 @@ if (tripsGrid) {
   function normaliseTrip(t, idx) {
     const today = new Date();
     today.setHours(0, 0, 0, 0);
-    const retDate = t.returnDate || t.endDate ? new Date(t.returnDate || t.endDate) : today;
+    const retDate = (t.returnDate || t.endDate) ? new Date(t.returnDate || t.endDate) : today;
     let tab = "upcoming";
     if (retDate < today) tab = "past";
     if (t.status === "Invited") tab = "invites";
@@ -332,9 +331,9 @@ if (tripsGrid) {
     } catch (err) {}
     allTrips = localList.map((t, i) => normaliseTrip(t, i));
     renderTrips();
-    if (!token) return;
+    if (!getToken()) return;
     try {
-      const res = await fetch(API + "/trips", { headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(API + "/trips", { headers: { Authorization: `Bearer ${getToken()}` } });
       const data = await res.json();
       const trips = data.data || [];
       if (trips.length > 0) {
@@ -443,14 +442,14 @@ if (tripForm) {
       endDate: tripData.returnDate,
       notes: tripData.description
     }));
-    if (!token) {
+    if (!getToken()) {
       window.location.href = "invitelink.html";
       return;
     }
     try {
       const res = await fetch(API + "/trips", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${getToken()}` },
         body: JSON.stringify({
           name: tripData.name,
           destination: tripData.destination,
@@ -497,7 +496,7 @@ if (inviteLinkEl) {
     if (savedTrip.tripName) {
       const slug = savedTrip.tripName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       const code = slug + "-7Kx2";
-      const inviteUrl = window.location.origin + "/pages/join.html?trip=" + code;
+      const inviteUrl = window.location.origin + "/join.html?trip=" + code;
       inviteLinkEl.textContent = inviteUrl;
       localStorage.setItem("tripboard_invite_" + code, JSON.stringify(savedTrip));
       sessionStorage.setItem("tripboard_invite_code", code);
@@ -645,7 +644,7 @@ if (budgetForm) {
     if (idx >= 0) oldTrips[idx] = finalTrip;
     else oldTrips.unshift(finalTrip);
     scopedSet("tripboard_trips", JSON.stringify(oldTrips));
-    if (!tripId || !token) {
+    if (!tripId || !getToken()) {
       window.location.href = "dashboard.html";
       return;
     }
@@ -885,7 +884,7 @@ if (profileNameEl) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
   const organising = trips.filter(t => {
-    const ret = t.returnDate || t.endDate ? new Date(t.returnDate || t.endDate) : today;
+    const ret = (t.returnDate || t.endDate) ? new Date(t.returnDate || t.endDate) : today;
     return ret >= today;
   }).length;
   const tripsEl = document.getElementById("tripsCount");
@@ -897,8 +896,8 @@ if (profileNameEl) {
   const votesEl = document.getElementById("votesCount");
   if (votesEl) votesEl.textContent = votes;
 
-  if (token) {
-    fetch(API + "/users/me", { headers: { Authorization: `Bearer ${token}` } })
+  if (getToken()) {
+    fetch(API + "/users/me", { headers: { Authorization: `Bearer ${getToken()}` } })
       .then(r => r.json())
       .then(d => {
         const u = d.data || d;
